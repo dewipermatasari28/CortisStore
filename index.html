@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CORTIS STORE</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header id="header-utama" style="display:none;">
+        <h2>CORTIS STORE</h2>
+        <nav>
+            <a href="#" onclick="tampilkanHalaman('home'); return false;">Home</a>
+            <a href="#" onclick="tampilkanHalaman('produk'); return false;">Produk</a>
+            <a href="#" onclick="tampilkanHalaman('tentang'); return false;">Tentang</a>
+            <a href="#" onclick="tampilkanHalaman('keranjang'); return false;">
+                Keranjang (<span id="jumlah-keranjang">0</span>)
+            </a>
+            <span id="email-pengguna"></span>
+            <button class="btn-logout" onclick="logout()">Logout</button>
+        </nav>
+    </header>
+
+    <!-- LOGIN DAN DAFTAR -->
+    <section id="auth" class="auth-area">
+        <div class="auth-layout">
+
+            <div class="auth-visual">
+                <div class="auth-visual-overlay"></div>
+
+                <div class="auth-brand">
+                    <span class="brand-tag">OFFICIAL FAN STORE CONCEPT</span>
+                    <h1>CORTIS<br>STORE</h1>
+                    <p>Find your favorite things.<br>
+                    Keep your CORTIS moments close.</p>
+                </div>
+
+                <div class="auth-visual-bottom">
+                    MOMENTS THAT STAY WITH YOU
+                </div>
+            </div>
+
+            <div class="auth-card">
+                <div class="auth-logo-mark">C<span>.</span></div>
+
+                <p class="auth-kicker">WELCOME TO CORTIS STORE</p>
+                <h2 id="judul-auth">Welcome back!</h2>
+
+                <p id="deskripsi-auth" class="auth-description">
+                    Masuk ke akun kamu untuk melanjutkan belanja.
+                </p>
+
+                <form id="form-auth">
+                    <label for="auth-email">Email</label>
+                    <input
+                        type="email"
+                        id="auth-email"
+                        placeholder="nama@email.com"
+                        autocomplete="email"
+                        required
+                    >
+
+                    <label for="auth-password">Password</label>
+
+                    <div class="password-wrap">
+                        <input
+                            type="password"
+                            id="auth-password"
+                            placeholder="Masukkan password"
+                            minlength="6"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            id="toggle-password"
+                            aria-label="Tampilkan password"
+                        >
+                            <svg viewBox="0 0 24 24">
+                                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <button type="submit" id="tombol-auth" class="auth-submit">
+                        Login
+                    </button>
+                </form>
+
+                <p id="pesan-auth" class="pesan-auth"></p>
+
+                <p class="ganti-auth">
+                    <span id="teks-ganti-auth">Belum punya akun?</span>
+                    <a href="#" id="link-ganti-auth">Daftar di sini</a>
+                </p>
+
+                <p class="auth-note">
+                    Dengan masuk, kamu dapat melanjutkan pemesanan merchandise CORTIS.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOME -->
+    <section id="home" class="halaman home" style="display:none;">
+        <div class="home-content">
+            <h1>WELCOME TO CORTIS STORE</h1>
+            <p>Find Your Favorite CORTIS Merchandise!</p>
+            <button onclick="tampilkanHalaman('produk')">
+                Belanja Sekarang
+            </button>
+        </div>
+    </section>
+
+    <!-- PRODUK -->
+    <section id="produk" class="halaman container" style="display:none;">
+        <h1>Produk CORTIS</h1>
+        <p class="subjudul">Pilih merchandise favorit kamu!</p>
+
+        <div class="filter">
+            <button onclick="filterProduk('Semua')">Semua</button>
+            <button onclick="filterProduk('Album')">Album</button>
+            <button onclick="filterProduk('Lightstick')">Lightstick</button>
+            <button onclick="filterProduk('Photocard')">Photocard</button>
+            <button onclick="filterProduk('Accessories')">Accessories</button>
+        </div>
+
+        <div id="daftar-produk" class="produk-grid"></div>
+    </section>
+
+    <!-- TENTANG -->
+<section id="tentang" class="halaman container" style="display:none;">
+    <h1>Tentang CORTIS STORE</h1>
+    <p>
+        CORTIS STORE adalah toko online yang menyediakan berbagai pilihan
+        merchandise untuk para penggemar CORTIS. Kami menghadirkan beragam
+        produk menarik, mulai dari album, lightstick, photocard, hingga
+        berbagai aksesori dan merchandise spesial CORTIS.
+    </p>
+    <p>
+        Kami berkomitmen memberikan pengalaman berbelanja yang mudah dan
+        nyaman dengan pilihan produk yang beragam serta proses pemesanan
+        yang praktis. Temukan merchandise favoritmu dan lengkapi koleksi
+        CORTIS-mu bersama CORTIS STORE!
+    </p>
+    <h3>CORTIS STORE – Your Favorite CORTIS Merchandise, All in One Place.</h3>
+</section>
+
+    <!-- KERANJANG -->
+    <section id="keranjang" class="halaman container" style="display:none;">
+        <h1>Keranjang Belanja</h1>
+        <p class="subjudul">Periksa kembali produk pilihan kamu.</p>
+
+        <div id="isi-keranjang"></div>
+
+        <div class="total-box">
+            <h3>Total Belanja: <span id="total-harga">Rp0</span></h3>
+            <button onclick="tampilkanHalaman('produk')" class="btn-kembali">
+                Tambah Produk
+            </button>
+            <button onclick="lanjutPemesanan()">
+                Lanjut ke Pemesanan
+            </button>
+        </div>
+    </section>
+
+    <!-- DETAIL PEMESANAN -->
+    <section id="pemesanan" class="halaman container" style="display:none;">
+        <h1>Detail Pemesanan</h1>
+        <p class="subjudul">Lengkapi data untuk menyelesaikan pesanan.</p>
+
+        <div class="form-pemesanan">
+            <label for="nama">Nama Pembeli</label>
+            <input type="text" id="nama" placeholder="Masukkan nama lengkap">
+
+            <label for="telepon">Nomor Telepon</label>
+            <input type="tel" id="telepon" placeholder="Masukkan nomor telepon">
+
+            <label for="alamat">Alamat Lengkap</label>
+            <textarea id="alamat" placeholder="Masukkan alamat lengkap"></textarea>
+
+            <h3>Ringkasan Pesanan</h3>
+            <div id="ringkasan"></div>
+
+            <h3>Total: <span id="total-pesanan">Rp0</span></h3>
+
+            <button onclick="simpanPesanan()" id="tombol-simpan-pesanan">
+                Selesaikan Pesanan
+            </button>
+
+            <button onclick="tampilkanHalaman('keranjang')" class="btn-kembali">
+                Kembali ke Keranjang
+            </button>
+
+            <p id="pesan-pemesanan" class="pesan-auth"></p>
+        </div>
+    </section>
+
+    <!-- POPUP PESANAN SELESAI -->
+    <div id="popup" class="popup" style="display:none;">
+        <div class="popup-content">
+            <h2>Pesanan Berhasil!</h2>
+            <p>Terima kasih sudah berbelanja di CORTIS STORE.</p>
+            <p>Nomor Pesanan:</p>
+            <h3 id="nomor-pesanan"></h3>
+            <button onclick="tutupPopup()">Selesai</button>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer id="footer-utama" style="display:none;">
+        <p>&copy;CORTIS STORE. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
